@@ -696,6 +696,7 @@ article.nota td:first-child { white-space: nowrap; }
    impar, la última ocupa las dos y pone la tabla y el gráfico lado a lado, para que las columnas acaben a la vez. */
 .fabrica-rotulo { margin-top: 20px; max-width: 72ch; }
 .fabrica .g-leyenda { margin-top: 4px; }
+.fabrica-al-dia { color: var(--texto-2); margin: 4px 0 18px; max-width: 72ch; }
 .fabrica-grupo { margin-top: 30px; font-size: 1.05rem; }
 .fabrica-grupo + p { color: var(--texto-2); margin-top: 6px; max-width: 72ch; }
 .fabrica-robots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; margin-top: 16px; container: fabrica / inline-size; }
