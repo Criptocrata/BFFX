@@ -1,7 +1,7 @@
 {
-  "version": "1.36.1",
+  "version": "1.36.2",
   "versions": {
-    "fx": "1.36.1",
+    "fx": "1.36.2",
     "quarantine": "1.33.0"
   },
   "notes": "https://botfactoryfx.com/downloads/",
