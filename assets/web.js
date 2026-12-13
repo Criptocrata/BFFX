@@ -188,6 +188,24 @@
     });
   }
 
+  /* La fábrica (13-12-2026): sus tarjetas van dentro de filas plegadas, una por
+     mercado. Si el enlace lleva a una (#q-…, la vuelta desde su expediente), se
+     abre su fila y se va a ella; sin esto, el navegador se quedaba arriba.
+     Va antes de «Contar la visita»: su prueba ejecuta desde ahí hasta el final. */
+  function abrirLoDelAncla() {
+    try {
+      const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!el) return;
+      let cerrado = false;
+      for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) {
+        if (!d.open) { d.open = true; cerrado = true; }
+      }
+      if (cerrado) el.scrollIntoView();
+    } catch { /* nada */ }
+  }
+  abrirLoDelAncla();
+  window.addEventListener("hashchange", abrirLoDelAncla);
+
   /* ── Contar la visita (15-11-2026) ───────────────────────────────────────
      Sin cookies y sin saber quién eres: a nuestro contador (servidor/visitas,
      otro Worker nuestro, como la tienda) sólo van la ruta de esta página, el

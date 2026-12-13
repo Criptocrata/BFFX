@@ -699,6 +699,23 @@ article.nota td:first-child { white-space: nowrap; }
 .fabrica-al-dia { color: var(--texto-2); margin: 4px 0 18px; max-width: 72ch; }
 .fabrica-grupo { margin-top: 30px; font-size: 1.05rem; }
 .fabrica-grupo + p { color: var(--texto-2); margin-top: 6px; max-width: 72ch; }
+/* Por tipo de mercado y por mercado (13-12-2026): un índice de saltos arriba, y por cada mercado una fila plegada con sus
+   cifras; al abrirla, sus tarjetas. Sin JavaScript: <details>. */
+.fabrica-como-se-lee { color: var(--texto-2); max-width: 72ch; }
+.fabrica-indice { margin: 8px 0 6px; font-size: 0.92rem; color: var(--apagado); line-height: 1.9; }
+.fabrica-indice a { white-space: nowrap; }
+.fabrica-clase { margin-top: 26px; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--apagado); scroll-margin-top: 90px; }
+.fabrica-grupo, #apagadas, .fabrica-robot { scroll-margin-top: 90px; }
+.fabrica-clase + .fabrica-mercado { margin-top: 8px; border-top: 1px solid var(--linea); }
+.fabrica-mercado { border-bottom: 1px solid var(--linea); }
+.fabrica-mercado > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 11px 4px 11px 24px; position: relative; cursor: pointer; list-style: none; }
+.fabrica-mercado > summary::-webkit-details-marker { display: none; }
+.fabrica-mercado > summary::before { content: ""; position: absolute; left: 6px; top: 1.15em; width: 7px; height: 7px; border-right: 2px solid var(--apagado); border-bottom: 2px solid var(--apagado); transform: rotate(-45deg); transition: transform 0.15s; }
+.fabrica-mercado[open] > summary::before { transform: rotate(45deg); top: 1em; }
+.fabrica-mercado > summary:hover .fabrica-mercado-nombre { color: var(--ambar); }
+.fabrica-mercado-nombre { font-weight: 600; color: var(--texto); }
+.fabrica-mercado-cifras { color: var(--texto-2); font-size: 0.9rem; }
+.fabrica-mercado > .fabrica-robots { margin: 6px 0 24px; }
 .fabrica-robots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; margin-top: 16px; container: fabrica / inline-size; }
 .fabrica-robot { background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .fabrica-robot h3 { font-size: 1.05rem; }
