@@ -7,6 +7,7 @@
 // the interface. Progress is reported per check so a long verdict shows where
 // it has got to rather than looking hung.
 
+import type { Familia } from "@/lib/application/familias-de-activo";
 import type { CuentaDeLaCorrida } from "@bfx/engine/sim/moneda-de-la-cuenta";
 import type { RelojDeLaSerie } from "@/lib/application/reloj-de-las-series";
 import { runRealityCheck, type RealityCheckOptions, type RealityCheckReport } from "@/lib/application/reality-check";
@@ -36,6 +37,9 @@ interface RealityCheckCommon {
   /** El símbolo de la serie que se juzga, si no es el de la estrategia. Ver
    *  RealityCheckOptions. */
   subjectSymbol?: string;
+  /** La familia del activo (03-12-2026), deducida en el hilo principal: los catálogos no caben aquí. Ver
+   *  RealityCheckOptions.familia. */
+  familia?: Familia;
   /** Contrastes de la biblioteca cuyo fichero no se pudo leer. */
   contrastesIlegibles?: string[];
   /** Y los que no cupieron en el presupuesto de velas. Ver RealityCheckOptions. */
@@ -98,7 +102,7 @@ export type RealityCheckWorkerMessage =
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 
 ctx.addEventListener("message", (event: MessageEvent<RealityCheckWorkerRequest>) => {
-  const { strategy, candlesBuffer, nativeBuffer, otherBuffers, referenceBuffers, costs, instrument, seed, candidatesTried, procedenciaDeLaCuenta, pesos, trainSplit, judgeFromBar, windows, resamples, shuffles, subjectSymbol, contrastesIlegibles, contrastesQueNoCaben, temporalidades, cuenta, pbo, reloj } = event.data;
+  const { strategy, candlesBuffer, nativeBuffer, otherBuffers, referenceBuffers, costs, instrument, seed, candidatesTried, procedenciaDeLaCuenta, pesos, trainSplit, judgeFromBar, windows, resamples, shuffles, subjectSymbol, familia, contrastesIlegibles, contrastesQueNoCaben, temporalidades, cuenta, pbo, reloj } = event.data;
   const candles = seriesFromBuffer(candlesBuffer);
   const nativeSeries = nativeBuffer ? seriesFromBuffer(nativeBuffer) : undefined;
   // Laying a Series over a transferred buffer allocates nothing, so this is
@@ -131,6 +135,7 @@ ctx.addEventListener("message", (event: MessageEvent<RealityCheckWorkerRequest>)
       resamples,
       shuffles,
       subjectSymbol,
+      familia,
       contrastesIlegibles,
       contrastesQueNoCaben,
       temporalidades,
