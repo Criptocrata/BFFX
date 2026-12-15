@@ -16,14 +16,14 @@
         tema: { system: "Tema del sistema", light: "Tema claro", dark: "Tema oscuro" },
         recomendado: (precio, lista) => `Vienes recomendado: pagas ${precio} USD en vez de ${lista}. El descuento va en la factura, sin pedirlo.`,
         comprar: (precio) => `Comprar licencia · ${precio} USD`,
-        apuntarse: "Apúntate · 10 % de descuento",
+        apuntarse: "Apúntate a la lista",
         pausa: "Pausa", sigue: "Reanudar",
       }
     : {
         tema: { system: "System theme", light: "Light theme", dark: "Dark theme" },
         recomendado: (precio, lista) => `You were referred: you pay $${precio} instead of $${lista}. The discount is on the invoice, nothing to ask for.`,
         comprar: (precio) => `Buy a licence · $${precio}`,
-        apuntarse: "Join the list · 10% off",
+        apuntarse: "Join the waiting list",
         pausa: "Pause", sigue: "Play",
       };
 
@@ -144,7 +144,7 @@
       .catch(() => {});
   };
   /* La venta cerrada (24-10-2026, y otra vez desde el 15-12-2026): la tienda lo dice en /recomendacion. Los botones de
-     comprar pasan a «Apúntate», con el descuento de la lista de espera, y llevan a la misma página de compra, que enseña
+     comprar pasan a «Apúntate a la lista» (sin descuento desde el 15-12-2026), y llevan a la misma página de compra, que enseña
      la lista. Del 11-11 al 12-11 dijeron sólo «Próximamente» y no llevaban a ninguna parte; el 15-12 el dueño: «Cierra la
      venta de productos y deja sólo lo gratuito y montamos una lista de espera». Reabrir no pide republicar la web: con
      la venta abierta vuelven solos a «Comprar licencia». */

@@ -17,9 +17,9 @@
   "use strict";
   /* La versión del texto de la casilla del desistimiento que se acepta al comprar (24-10-2026). */
   const ACEPTA = "desistimiento-2026-10";
-  /* Y la del consentimiento de la lista de espera: servidor/src/lista-de-espera.ts, ACEPTA_LISTA. La de 25-10-2026
-     añade el 10 % de descuento a lo que se guarda el correo. */
-  const ACEPTA_LISTA = "lista-descuento-2026-10";
+  /* Y la del consentimiento de la lista de espera: servidor/src/lista-de-espera.ts, ACEPTA_LISTA. La del 25-10-2026
+     añadía el 10 % de descuento; desde el 15-12-2026, sin descuento («lista-2026-12»). */
+  const ACEPTA_LISTA = "lista-2026-12";
   /* De dónde se cargó este guion: el QR del pago (qr-pago.js) está a su lado. */
   const AQUI = document.currentScript && document.currentScript.src ? document.currentScript.src : location.href;
   const main = document.querySelector("main[data-api]");
