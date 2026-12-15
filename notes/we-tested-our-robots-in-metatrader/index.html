@@ -37,11 +37,11 @@
   <div class="envoltura barra-dentro">
     <a class="marca" href="../../"><img src="../../assets/logo-split.svg" alt="" width="30" height="30"><span>BotFactory<b>FX</b></span></a>
     <nav class="barra-enlaces" aria-label="Main">
-      <a href="../../#bill">The bill</a>
-      <a href="../../how-it-works/">How it works</a>
-      <a href="../../#programs">Programs</a>
-      <a href="../../the-factory/">The Factory</a>
+      <a href="../../the-factory/">What I’m testing</a>
+      <a href="../../live-duel/">Live duel</a>
       <a href="../../notes/">Lab notes</a>
+      <a href="../../portfolio/">My portfolio</a>
+      <a href="../../downloads/">My tools</a>
     </nav>
     <div class="barra-acciones">
       <div class="tema" role="group" aria-label="Theme">
@@ -50,16 +50,14 @@
         <button type="button" data-tema="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
       <a class="idioma" href="../../es/notas/probamos-nuestros-robots-en-metatrader/" hreflang="es" lang="es">ES</a>
-      <a class="boton boton-ambar boton-chico boton-carrito" href="../../#programs" aria-label="Buy: start with the free one" title="Buy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1L21.5 7H6"/></svg></a>
       <details class="menu-movil">
         <summary>Menu</summary>
         <nav aria-label="Main (mobile)">
-          <a href="../../#bill">The bill</a>
-          <a href="../../how-it-works/">How it works</a>
-          <a href="../../#programs">Programs</a>
-          <a href="../../the-factory/">The Factory</a>
+          <a href="../../the-factory/">What I’m testing</a>
+          <a href="../../live-duel/">Live duel</a>
           <a href="../../notes/">Lab notes</a>
-          <a href="../../demo/?lang=en">Try it free</a>
+          <a href="../../portfolio/">My portfolio</a>
+          <a href="../../downloads/">My tools</a>
         </nav>
       </details>
     </div>
@@ -116,7 +114,7 @@
       <h2>What it means for you</h2>
       <p>If you exported a robot to MetaTrader 5 or MetaTrader 4 with BotFactoryFX 1.35.2 or earlier, <b>export it again with 1.35.3</b>. If it uses Bollinger Bands and runs on MetaTrader 5, it was trading another strategy. Robots exported to cTrader convert their size the same way now, when BotFactoryFX knows the instrument they were measured on; when it doesn't, they still refuse to trade rather than guess.</p>
       <p>And whatever program built your robot, ours or any other: before you trust it with money, run it in your platform's own tester and put its trades next to its backtest. It takes an evening. It took us one, and it found four bugs we had shipped.</p>
-      <p><a href="../../downloads/">BotFactoryFX 1.35.3</a>: $999, once, for Linux (Windows and macOS coming soon).</p>
+      <p><a href="../../downloads/">BotFactoryFX 1.35.3</a>: paid, for Linux. I don’t advertise it; if it interests you, <a href="mailto:support@botfactoryfx.com">write to me</a>.</p>
       <div class="aviso"><h3>Where the numbers come from</h3><p>Our own measurements, 20 November 2026. Six robots found by our factory, exported to MetaTrader 5 by BotFactoryFX 1.35.2 and, after the fix, by the code released as 1.35.3. MetaTrader 5's Strategy Tester with the “1 minute OHLC” model, a €10,000 test account and 1:30 leverage, from 1 January 2018 to 17 November 2026, on a retail broker's candles; BotFactoryFX's engine on the same candles and with that broker's costs. In the first run, the index lots were set by hand to the size measured, so that bug 2 would not hide the others. A trade matches when it has the same direction and its entry is within one candle of the engine's. Profit factors are in price points, so the lot size doesn't change them. The refused requests are counted in the tester's log (“market closed”). The bands chart is AUD/CAD's last 120 four-hour candles of the test, with the bands calculated as MetaTrader 5 does.</p></div>
       <p class="nota-fin"><a href="../">← All lab notes</a> <a class="boton boton-ambar" href="../../demo/?lang=en">Try it free</a></p>
     </article>
@@ -127,12 +125,10 @@
 <footer class="pie">
   <div class="envoltura">
     <ul class="pie-enlaces" aria-label="More">
-      <li><a href="../../downloads/">Downloads</a></li>
       <li><a href="../../docs/">Docs</a></li>
-      <li><a href="../../live-duel/">Live duel</a></li>
-      <li data-referidos><a href="../../referrals/">Referrals</a></li>
+      <li><a href="../../how-it-works/">How the tools work</a></li>
+      <li><a href="../../demo/?lang=en">Try it in your browser</a></li>
       <li><a href="../../contact/">Contact</a></li>
-      <li><a href="https://botshopfx.com/" rel="noopener">BotShopFX, opening soon</a></li>
     </ul>
     <div class="legal" style="margin-top:0;border-top:0;padding-top:0">
       <p><strong>Trading can cost you all your capital.</strong> BotFactoryFX is analysis software: it gives no investment advice and does not trade for you. These notes report what we measured; they are not investment advice.</p>
