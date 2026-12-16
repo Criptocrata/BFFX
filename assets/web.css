@@ -629,6 +629,9 @@ article.nota td:first-child { white-space: nowrap; }
 .grafica { margin: 8px 0; padding: 18px 18px 12px; background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; }
 .grafica svg { display: block; width: 100%; height: auto; }
 .grafica figcaption { font-size: 0.84rem; color: var(--apagado); margin-top: 10px; }
+/* Una gráfica con texto menudo (el tique de la factura, 16-12-2026): en el móvil se desliza de lado en vez de encogerse. */
+.grafica-ancha { overflow-x: auto; }
+.grafica-ancha svg { min-width: 560px; }
 .g-t { fill: var(--apagado); font-family: var(--mono); font-size: 11px; }
 .g-tf { fill: var(--texto-2); font-family: var(--mono); font-size: 11px; font-weight: 600; }
 .g-eje { stroke: var(--linea); stroke-width: 1; }
