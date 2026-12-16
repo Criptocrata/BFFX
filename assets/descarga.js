@@ -47,7 +47,7 @@
         sugerido: (s) => `Parece que estás en ${s}: es el botón resaltado.`,
         sugeridoMac: "Parece que estás en un Mac. Los de finales de 2020 en adelante llevan chip de Apple (M1–M4); los anteriores, Intel.",
         /* Sólo Linux por ahora (06-11-2026): a quien llega desde otro sistema se le dice, en vez de resaltarle nada. */
-        otroSistema: (s) => `Parece que estás en ${s}: por ahora sólo está la versión de Linux.`,
+        otroSistema: (s) => `Parece que estás en ${s}: escríbeme con tu número de pedido y te mando esa versión.`,
         ventas: (r) => {
           const quien = r.ventas === 1 ? "Ya ha comprado una persona con tu código." : `Ya han comprado ${r.ventas} personas con tu código.`;
           const lo = loPendiente(r);
@@ -120,7 +120,7 @@
         sistemas: { windows: "Windows", "macos-arm64": "a Mac with Apple silicon", "macos-x64": "an Intel Mac", linux: "Linux" },
         sugerido: (s) => `Looks like you’re on ${s}: it’s the highlighted button.`,
         sugeridoMac: "Looks like you’re on a Mac. Macs from late 2020 on have Apple silicon (M1–M4); older ones, Intel.",
-        otroSistema: (s) => `Looks like you’re on ${s}: for now there is only the Linux version.`,
+        otroSistema: (s) => `Looks like you’re on ${s}: write to me with your order number and I’ll send you that version.`,
         ventas: (r) => {
           const quien = r.ventas === 1 ? "One person has bought with your code." : `${r.ventas} people have bought with your code.`;
           const lo = loPendiente(r);
@@ -561,7 +561,7 @@
       if (a) { a.classList.remove("boton-linea"); a.classList.add("boton-ambar"); }
     };
     const caja = document.getElementById("sugerido");
-    /* Sólo los sistemas que tienen botón (06-11-2026: Linux; Windows y macOS, «próximamente»). */
+    /* Sólo los sistemas que tienen botón: Linux. Windows y macOS, escribiendo (16-12-2026; antes, «próximamente»). */
     if (document.querySelector(`[data-sistema="${s}"]`)) { marcar(s); if (caja) caja.textContent = T.sugerido(T.sistemas[s]); }
     else if (caja) caja.textContent = T.otroSistema(s === "mac" ? T.sistemas["macos-arm64"].replace(/ con .*| with .*/, "") : (T.sistemas[s] || s));
   });
