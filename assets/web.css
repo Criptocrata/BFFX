@@ -836,3 +836,5 @@ article.nota td:first-child { white-space: nowrap; }
 .lista-cartera { margin: 8px 0 32px; padding-left: 1.2rem; display: grid; gap: 8px; color: var(--texto-2); max-width: 62ch; font-size: 1.05rem; }
 /* La portada de Dr. Quant (15-12-2026): dos párrafos de entrada, con aire entre ellos. */
 .heroe .entradilla + .entradilla { margin-top: 14px; }
+/* «Por qué existe esta página» (17-12-2026): cuatro párrafos seguidos, separados como los de la entrada. */
+#por-que .entradilla + .entradilla, #why .entradilla + .entradilla { margin-top: 14px; }
