@@ -102,7 +102,9 @@ export type RealityCheckWorkerMessage =
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 
 ctx.addEventListener("message", (event: MessageEvent<RealityCheckWorkerRequest>) => {
-  const { strategy, candlesBuffer, nativeBuffer, otherBuffers, referenceBuffers, costs, instrument, seed, candidatesTried, procedenciaDeLaCuenta, pesos, trainSplit, judgeFromBar, windows, resamples, shuffles, subjectSymbol, familia, contrastesIlegibles, contrastesQueNoCaben, temporalidades, cuenta, pbo, reloj } = event.data;
+  // Las opciones, ENTERAS (16-12-2026, auditoría ronda 5, D2): ver run-reality-check-offthread.ts. Sólo se apartan las
+  // series, que llegan como buffers.
+  const { strategy, candlesBuffer, nativeBuffer, otherBuffers, referenceBuffers, ...opciones } = event.data;
   const candles = seriesFromBuffer(candlesBuffer);
   const nativeSeries = nativeBuffer ? seriesFromBuffer(nativeBuffer) : undefined;
   // Laying a Series over a transferred buffer allocates nothing, so this is
@@ -120,28 +122,10 @@ ctx.addEventListener("message", (event: MessageEvent<RealityCheckWorkerRequest>)
 
   try {
     const report = runRealityCheck(strategy, candles, {
+      ...opciones,
       nativeSeries,
       otherInstruments,
       referenceSeries,
-      costs,
-      instrument,
-      seed,
-      candidatesTried,
-      procedenciaDeLaCuenta,
-      pesos,
-      trainSplit,
-      judgeFromBar,
-      windows,
-      resamples,
-      shuffles,
-      subjectSymbol,
-      familia,
-      contrastesIlegibles,
-      contrastesQueNoCaben,
-      temporalidades,
-      cuenta,
-      pbo,
-      reloj,
       onProgress: (done, total, justFinished) =>
         ctx.postMessage({ type: "progress", done, total, justFinished } satisfies RealityCheckWorkerMessage),
     });
