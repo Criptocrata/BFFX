@@ -52,6 +52,12 @@ interface RealityCheckCommon {
   pbo?: number | null;
   /** De qué reloj es la serie (29-09-2026, punto 1.6). Ver RealityCheckOptions.reloj. */
   reloj?: RelojDeLaSerie | null;
+  /**
+   * El símbolo de cada serie de `referenceSeries`, por su id. Con él, el juez sabe
+   * cuál es el propio activo en otra vela y cuál otro mercado. Ver
+   * `RealityCheckOptions.simbolosDeLasReferencias`.
+   */
+  simbolosDeLasReferencias?: Record<string, string>;
 }
 
 export interface RealityCheckWorkerRequest extends RealityCheckCommon {

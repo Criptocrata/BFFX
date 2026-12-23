@@ -66,7 +66,7 @@
 <main id="contenido">
 <section class="portada-interior">
   <div class="envoltura">
-    <p class="ceja">The Help inside the program · v1.38.1</p>
+    <p class="ceja">The Help inside the program · v1.38.2</p>
     <h1>Documentation</h1>
     <p class="entradilla">The same Help that lives inside BotFactoryFX, chapter by chapter. It is generated from the program’s own source, so it can’t say anything the program doesn’t do.</p>
     <div class="tarjetas" style="margin-top:28px"><div class="tarjeta"><h3>Connecting MetaTrader and JForex</h3><p>Each connector comes with its own manual, as a PDF in English and in Spanish: in the box you download, and in the bridge folder the program gives you from its MetaTrader&nbsp;5, MetaTrader&nbsp;4 and JForex panels.</p></div>
@@ -118,7 +118,7 @@
 <li>Backtests — every strategy in the final generation of each search, measured over the whole series.</li>
 <li>Select — the strongest of each search, five unless the sentence asks for another number, leaving out any that take the same trades as one already kept, from that search or another.</li>
 <li>Reality Check — each of them, told how many rule sets all the searches tried between them: eight searches are a tournament eight times as large, and the judge asks for more evidence to match. It cannot know what you picked under How it judges, so the other-instruments check uses the loaded instruments with the most history.</li>
-<li>Its sibling — the solid ones on the stretch the search never saw are judged once more with their sibling instrument as the subject, from the same date. The sibling is the loaded instrument whose daily moves were most like this one's before that date, with a correlation of at least 0.5, and the stop and the target travel scaled to its typical bar. Only those that stay solid there are saved on their own and combined; the list shows both scores. Without a sibling, nothing changes. On pure noise, 11 of 576 searches left some solid strategy, and none of them passed this.</li>
+<li>Its sibling — the solid ones on the stretch the search never saw are judged once more with their sibling instrument as the subject, from the same date. The sibling is the loaded instrument whose daily moves were most like this one's before that date, with a correlation of at least 0.5, and the stop and the target travel scaled to its typical bar. A near-twin, at 0.9 or more, asks the same question twice, so a less similar one goes first; the near-twin is used only when it is all there is, and its score says so when you hover over it. If the rules read another series, a leader, that series stays the same with the sibling, and it cannot be the sibling. Only those that stay solid there are saved on their own and combined; the list shows both scores. Without a sibling, nothing changes. On pure noise, 11 of 576 searches left some solid strategy, and none of them passed this.</li>
 <li>Library — only the solid ones are saved, with their verdict — the one from the stretch the search never saw, when there is one. At the end it asks whether to keep any of the others: the buttons under the list save the fragile ones, all of them, or one by one, with their verdict and the same count of what the searches tried.</li>
 <li>Portfolio — only the solid ones are combined. Since the stretch the search never saw is what chose them, the portfolio's curve over that stretch is not fully unseen, and the step says so. If none came out solid, no portfolio is built, and that is a result, not a failure.</li>
 </ol>
