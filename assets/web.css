@@ -728,6 +728,15 @@ article.nota td:first-child { white-space: nowrap; }
 .fabrica-veredicto-gana b { color: var(--gana); }
 .fabrica-veredicto-pierde b { color: var(--pierde); }
 .fabrica-apagada { font-size: 0.92rem; color: var(--texto); padding: 6px 10px; border-left: 3px solid var(--pierde); background: var(--superficie-2); border-radius: 0 6px 6px 0; }
+/* El sello de fecha (30-12-2026): el aviso de la fábrica, la línea de cada expediente y las tablas de su página. */
+.fabrica-aviso-sello { margin: 26px 0 8px; padding: 18px 20px; border: 1px solid var(--linea); border-left: 3px solid var(--ambar); border-radius: 0 8px 8px 0; background: var(--superficie-2); }
+.fabrica-aviso-sello h2 { margin: 0 0 6px; font-size: 1.15rem; max-width: none; }
+.fabrica-aviso-sello p { margin: 0; max-width: 72ch; color: var(--texto-2); }
+.fabrica-aviso-sello p + p { margin-top: 8px; }
+.fabrica-sello { margin-top: 14px; max-width: 72ch; font-size: 0.92rem; color: var(--texto-2); }
+.fabrica-huella { display: block; margin-top: 4px; font-size: 0.8rem; color: var(--apagado); }
+.fabrica-huella code, .fabrica-tabla-sello code { overflow-wrap: anywhere; font-size: 0.78rem; }
+.fabrica-tabla-sello th, .fabrica-tabla-sello td { text-align: left !important; vertical-align: top; }
 .fabrica-cuerpo { display: grid; gap: 12px; min-width: 0; }
 .fabrica-tabla { font-size: 0.86rem; }
 .fabrica-tabla th, .fabrica-tabla td { padding: 5px 6px; text-align: right; }
