@@ -18,6 +18,7 @@ import { seriesFromBuffer } from "@bfx/engine/domain/series";
 import type { BacktestResult, CostModel, Strategy } from "@bfx/engine/domain/types";
 import type { InstrumentSpec } from "@bfx/engine/domain/instrument";
 import type { CuentaDeLaCorrida } from "@bfx/engine/sim/moneda-de-la-cuenta";
+import { flujoDe, type Flujo } from "@/lib/application/flujo";
 
 export interface BacktestWorkerRequest {
   /** Para emparejar la respuesta con su petición: el worker ya no es de usar y tirar. */
@@ -45,10 +46,13 @@ export interface BacktestWorkerRequest {
   referenceBuffers?: { id: string; buffer: ArrayBuffer }[];
   /** La moneda de la cuenta y su serie de cambio (28-09-2026): una serie es columnas, clonables. */
   cuenta?: CuentaDeLaCorrida | null;
+  /** En vez de un backtest, qué módulos se cumplen en cada vela (29-12-2026): ver `flujo.ts`. */
+  flujo?: boolean;
 }
 
 export type BacktestWorkerMessage =
   | { type: "done"; id: number; result: BacktestResult }
+  | { type: "flujo"; id: number; flujo: Flujo }
   | { type: "error"; id: number; message: string };
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
@@ -67,7 +71,7 @@ const ctx = self as unknown as DedicatedWorkerGlobalScope;
 let serieGuardada: ReturnType<typeof seriesFromBuffer> | null = null;
 
 ctx.addEventListener("message", (event: MessageEvent<BacktestWorkerRequest>) => {
-  const { id, strategy, candlesBuffer, referenceBuffers, costs, instrument, cuenta } = event.data;
+  const { id, strategy, candlesBuffer, referenceBuffers, costs, instrument, cuenta, flujo } = event.data;
   try {
     if (candlesBuffer.byteLength > 0) serieGuardada = seriesFromBuffer(candlesBuffer);
     if (!strategy) return;   // precalentamiento: la serie ya está montada
@@ -75,6 +79,7 @@ ctx.addEventListener("message", (event: MessageEvent<BacktestWorkerRequest>) => 
     const referenceSeries = referenceBuffers && referenceBuffers.length > 0
       ? Object.fromEntries(referenceBuffers.map((r) => [r.id, seriesFromBuffer(r.buffer)]))
       : undefined;
+    if (flujo) return ctx.postMessage({ type: "flujo", id, flujo: flujoDe(strategy, serieGuardada, referenceSeries) } satisfies BacktestWorkerMessage);
     const result = runBacktest(strategy, serieGuardada, { costs, instrument, referenceSeries, cuenta });
     ctx.postMessage({ type: "done", id, result } satisfies BacktestWorkerMessage);
   } catch (error) {
